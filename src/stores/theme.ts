@@ -176,9 +176,25 @@ export const useThemeStore = defineStore('theme', () => {
     root.style.setProperty('--app-text-color', theme.textColor)
     root.style.setProperty('--app-border-color', theme.borderColor)
 
+    /* RGB 변수 설정 (그라데이션용) */
+    const surfaceColorRgb = hexToRgb(theme.surfaceColor)
+    if (surfaceColorRgb) {
+      root.style.setProperty('--app-surface-color-rgb', `${surfaceColorRgb.r}, ${surfaceColorRgb.g}, ${surfaceColorRgb.b}`)
+    }
+
     /* body 클래스 업데이트 */
     document.body.classList.remove('light-mode', 'dark-mode')
     document.body.classList.add(`${theme.mode}-mode`)
+  }
+
+  /* HEX 색상을 RGB로 변환하는 유틸리티 함수 */
+  const hexToRgb = (hex: string) => {
+    const result = /^#?([a-f\d]{2})([a-f\d]{2})([a-f\d]{2})$/i.exec(hex)
+    return result ? {
+      r: parseInt(result[1], 16),
+      g: parseInt(result[2], 16),
+      b: parseInt(result[3], 16)
+    } : null
   }
 
   /* 테마 변경 */

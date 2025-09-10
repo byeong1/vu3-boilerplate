@@ -1,6 +1,6 @@
-import { defineConfig } from 'vite'
 import vue from '@vitejs/plugin-vue'
 import { resolve } from 'path'
+import { defineConfig } from 'vite'
 
 // https://vitejs.dev/config/
 export default defineConfig({
@@ -11,8 +11,10 @@ export default defineConfig({
     },
   },
   server: {
-    port: 3000,
+    host: '0.0.0.0', // 외부 접근 허용
+    port: Number(process.env.APP_PORT),
     open: true,
+    allowedHosts: true,
   },
   build: {
     target: 'es2015',

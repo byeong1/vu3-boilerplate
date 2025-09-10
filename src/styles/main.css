@@ -18,10 +18,14 @@ html {
 }
 
 body {
-  min-height: 100vh;
   background-color: #f5f7fa;
   color: #333;
+  
+  /* 모바일 최적화 */
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior: contain;
 }
+
 
 /* Typography */
 h1, h2, h3, h4, h5, h6 {

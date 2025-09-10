@@ -9,6 +9,7 @@ import {
   ElNotification 
 } from 'element-plus'
 import { Bell, ChatDotRound, ArrowLeft } from '@element-plus/icons-vue'
+import { useRouter } from 'vue-router'
 
 /* Element Plus 스타일 - 사용하는 컴포넌트만 */
 import 'element-plus/es/components/button/style/css'
@@ -18,6 +19,9 @@ import 'element-plus/es/components/col/style/css'
 import 'element-plus/es/components/card/style/css'
 import 'element-plus/es/components/message/style/css'
 import 'element-plus/es/components/notification/style/css'
+
+// 라우터 사용
+const router = useRouter()
 
 // 알림 데모 함수
 const showNotification = () => {
@@ -90,7 +94,7 @@ const showMessage = () => {
     </div>
 
     <div class="actions">
-      <ElButton type="primary" plain @click="$router.push('/')">
+      <ElButton type="primary" plain @click="router.push('/')">
         <ElIcon><ArrowLeft /></ElIcon>
         홈으로 돌아가기
       </ElButton>
@@ -100,9 +104,9 @@ const showMessage = () => {
 
 <style scoped>
 .about {
-  max-width: 600px;
-  margin: 0 auto;
-  padding: 2rem;
+  /* 모바일 레이아웃에 맞춰 전체 너비 사용 */
+  width: 100%;
+  padding: 16px;
 }
 
 .tech-stack {

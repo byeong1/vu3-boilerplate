@@ -35,11 +35,44 @@
   --app-box-shadow-base: 0 2px 4px rgba(0, 0, 0, 0.12), 0 0 6px rgba(0, 0, 0, 0.12);
   --app-box-shadow-dark: 0 2px 8px rgba(0, 0, 0, 0.12), 0 0 6px rgba(0, 0, 0, 0.18);
   
-  /* 레이아웃 크기 */
-  --app-header-height: 60px;
-  --app-footer-height: 80px;
-  --app-sidebar-width: 250px;
-  --app-sidebar-collapsed-width: 64px;
+  /* 레이아웃 크기 - 반응형 단위 활용 */
+  --app-header-height: clamp(56px, 8vh, 70px);
+  --app-footer-height: clamp(56px, 8vh, 70px);
+  --app-sidebar-width: min(280px, 75vw);
+  --app-sidebar-collapsed-width: 4rem;
+  
+  /* 가로모드 전용 레이아웃 크기 */
+  --app-header-height-landscape: clamp(50px, 8vh, 60px);
+  --app-footer-height-landscape: clamp(60px, 10vh, 70px);
+  --app-header-height-landscape-small: clamp(40px, 6vh, 50px);
+  --app-footer-height-landscape-small: clamp(50px, 8vh, 60px);
+  
+  /* 모바일 컨테이너 크기 */
+  --app-mobile-max-width: min(100vw, 430px);
+  --app-mobile-max-width-landscape: 100vw;
+  --app-mobile-min-width: 320px;
+  
+  /* Safe Area 대응 */
+  --app-safe-area-top: env(safe-area-inset-top, 0px);
+  --app-safe-area-bottom: env(safe-area-inset-bottom, 0px);
+  --app-safe-area-left: env(safe-area-inset-left, 0px);
+  --app-safe-area-right: env(safe-area-inset-right, 0px);
+  
+  /* 실제 사용 높이 (Safe Area 포함) */
+  --app-header-total-height: calc(var(--app-header-height) + var(--app-safe-area-top));
+  --app-footer-total-height: calc(var(--app-footer-height) + var(--app-safe-area-bottom));
+  
+  /* 간격 및 여백 */
+  --app-spacing-xs: 0.25rem;
+  --app-spacing-sm: 0.5rem;
+  --app-spacing-md: 1rem;
+  --app-spacing-lg: 1.5rem;
+  --app-spacing-xl: 2rem;
+  --app-spacing-2xl: 3rem;
+  
+  /* 터치 타겟 최소 크기 */
+  --app-touch-target-min: 44px;
+  --app-touch-target-comfortable: 48px;
   
   /* 애니메이션 */
   --app-transition-duration: 0.3s;
@@ -58,6 +91,9 @@ body.light-mode {
   color: var(--app-text-color);
   transition: background-color var(--app-transition-duration) var(--app-transition-function),
               color var(--app-transition-duration) var(--app-transition-function);
+  
+  /* Light 모드 RGB 변수 정의 (그라데이션용) */
+  --app-surface-color-rgb: 245, 247, 250; /* #f5f7fa의 RGB 값 */
 }
 
 /* Dark 모드 기본 스타일 */
@@ -80,6 +116,9 @@ body.dark-mode {
   --app-box-shadow-light: 0 2px 4px rgba(0, 0, 0, 0.24), 0 0 6px rgba(0, 0, 0, 0.12);
   --app-box-shadow-base: 0 2px 4px rgba(0, 0, 0, 0.24), 0 0 6px rgba(0, 0, 0, 0.24);
   --app-box-shadow-dark: 0 2px 8px rgba(0, 0, 0, 0.24), 0 0 6px rgba(0, 0, 0, 0.36);
+  
+  /* Dark 모드 RGB 변수 정의 (그라데이션용) */
+  --app-surface-color-rgb: 45, 45, 45; /* #2d2d2d의 RGB 값 */
 }
 
 /* 공통 컴포넌트 스타일 */
@@ -121,11 +160,53 @@ body.dark-mode {
   background: var(--app-text-color-secondary);
 }
 
-/* 반응형 브레이크포인트 */
-@media (max-width: 768px) {
+/* 반응형 브레이크포인트 시스템 */
+:root {
+  /* 브레이크포인트 정의 */
+  --breakpoint-xs: 320px;   /* 소형 스마트폰 */
+  --breakpoint-sm: 375px;   /* 표준 스마트폰 */
+  --breakpoint-md: 430px;   /* 대형 스마트폰 */
+  --breakpoint-lg: 768px;   /* 태블릿 세로 */
+  --breakpoint-xl: 1024px;  /* 태블릿 가로/소형 데스크톱 */
+  --breakpoint-2xl: 1440px; /* 대형 데스크톱 */
+}
+
+/* 소형 스마트폰 (320px - 374px) */
+@media (min-width: 320px) and (max-width: 374px) {
   :root {
-    --app-header-height: 56px;
-    --app-sidebar-width: 280px;
+    --app-header-height: clamp(52px, 7vh, 64px);
+    --app-footer-height: clamp(52px, 7vh, 64px);
+    --app-spacing-md: 0.75rem;
+    --app-spacing-lg: 1.25rem;
+  }
+}
+
+/* 표준 스마트폰 (375px - 429px) */
+@media (min-width: 375px) and (max-width: 429px) {
+  :root {
+    --app-header-height: clamp(56px, 8vh, 68px);
+    --app-footer-height: clamp(56px, 8vh, 68px);
+  }
+}
+
+/* 대형 스마트폰 (430px - 767px) */
+@media (min-width: 430px) and (max-width: 767px) {
+  :root {
+    --app-mobile-max-width: min(100vw, 480px);
+    --app-header-height: clamp(60px, 8vh, 72px);
+    --app-footer-height: clamp(60px, 8vh, 72px);
+    --app-spacing-lg: 1.75rem;
+    --app-spacing-xl: 2.25rem;
+  }
+}
+
+/* 태블릿 이상 (768px+) */
+@media (min-width: 768px) {
+  :root {
+    --app-mobile-max-width: min(100vw, 430px);
+    --app-sidebar-width: min(320px, 25vw);
+    --app-header-height: clamp(64px, 10vh, 80px);
+    --app-footer-height: clamp(64px, 10vh, 80px);
   }
 }
 

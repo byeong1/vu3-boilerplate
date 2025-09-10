@@ -13,7 +13,7 @@ const PREFIX = 'DEVELOPMENT';
 
 /* 프로젝트 루트 경로 */
 const rootPath = path.resolve(__dirname, '..');
-const envPath = path.join(rootPath, 'src/env/.env.development');
+const envPath = path.join(rootPath, 'env/.env.development');
 
 console.log(`[${PREFIX}] Vue3 Boilerplate - Development Server Starting...`);
 console.log(`[${PREFIX}] Root: ${rootPath}`);

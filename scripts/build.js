@@ -13,7 +13,7 @@ const PREFIX = 'BUILD';
 
 /* 프로젝트 루트 경로 */
 const rootPath = path.resolve(__dirname, '..');
-const envPath = path.join(rootPath, 'src/env/.env.production');
+const envPath = path.join(rootPath, 'env/.env.production');
 const distPath = path.join(rootPath, 'dist');
 
 console.log(`[${PREFIX}] Vue3 Boilerplate - Production Build Starting...`);
