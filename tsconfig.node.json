@@ -1,0 +1,69 @@
+{
+  /**
+   * Node.js 환경용 TypeScript 설정
+   * 주로 Vite 설정 파일(vite.config.ts)과 빌드 스크립트를 위한 설정
+   */
+  "compilerOptions": {
+    /** 
+     * 복합 프로젝트(Project References) 활성화
+     * true: 프로젝트 참조와 증분 빌드 지원 → 대규모 프로젝트 성능 최적화
+     * false: 단일 프로젝트로 처리 → 간단한 구조, 느린 빌드
+     * 메인 tsconfig.json에서 "references"로 이 파일을 참조할 때 필수
+     */
+    "composite": true,
+    
+    /** 
+     * 외부 패키지 타입 정의 파일 검사 생략
+     * true: node_modules/@types 폴더 검사 건너뛰기 → 빠른 빌드
+     * false: 모든 타입 파일 검사 → 완전한 타입 안전성 (매우 느림)
+     * 빌드 스크립트에서는 속도가 중요하므로 true 권장
+     */
+    "skipLibCheck": true,
+    
+    /** 
+     * 모듈 시스템 지정 (Node.js 환경용)
+     * "ESNext": ES 모듈 (import/export) - 현대적, Vite 설정에 적합
+     * "CommonJS": require/module.exports - Node.js 전통 방식, 레거시 호환
+     * "Node16": Node.js 16+ 방식 - package.json의 type 필드에 따라 동적 결정
+     * "NodeNext": Node.js 최신 방식 - ESM과 CommonJS 혼용
+     */
+    "module": "ESNext",
+    
+    /** 
+     * 모듈 해석 방식 (Node.js 환경용)
+     * "bundler": 번들러 방식 - Vite 설정에서 import 문법 사용 가능
+     * "node": Node.js 방식 - 전통적인 Node.js 모듈 해석 (확장자 필수)
+     * "node16": Node.js 16+ 방식 - package.json exports 필드 지원
+     * "nodeNext": Node.js 최신 방식 - 조건부 exports, ESM 지원
+     */
+    "moduleResolution": "bundler",
+    
+    /** 
+     * CommonJS 모듈에서 default import 허용
+     * true: import express from 'express' (CommonJS 패키지도 default import 가능)
+     * false: import * as express from 'express' (명시적 namespace import 필요)
+     * Node.js 생태계의 CommonJS 패키지와 호환성을 위해 true 권장
+     */
+    "allowSyntheticDefaultImports": true,
+    
+    /** 
+     * 엄격한 타입 검사 모드 활성화
+     * true: 모든 엄격 검사 옵션 활성화 (noImplicitAny, strictNullChecks 등)
+     * false: 느슨한 타입 검사 - 빠른 개발, 타입 안전성 저하
+     * 설정 파일도 타입 안전하게 작성하려면 true 권장
+     */
+    "strict": true,
+    
+    /** 
+     * 전역 타입 정의 지정 (Node.js 환경 전용)
+     * "node": NodeJS, Buffer, process 등 Node.js API 타입만 포함
+     * ["node", "@types/express"]: Express 타입 추가 (서버 설정 시)
+     * []: 자동 타입 포함 비활성화 (명시적 import만 사용)
+     * 브라우저 API (DOM) 타입은 제외하여 환경 분리
+     */
+    "types": ["node"]
+  },
+  
+  /** 이 설정이 적용될 파일들 - Vite 설정 파일만 대상 */
+  "include": ["vite.config.ts"]
+}

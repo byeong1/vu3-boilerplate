@@ -1,0 +1,312 @@
+/* ================================================
+   Vue 3 Boilerplate - 테마 시스템 CSS 변수
+   ================================================ */
+
+/* 기본 CSS 변수 정의 */
+:root {
+  /* 기본 Element Plus 변수 오버라이드 */
+  --el-color-primary: #409EFF;
+  --el-color-primary-light-3: #79bbff;
+  --el-color-primary-light-5: #a0cfff;
+  --el-color-primary-light-7: #c6e2ff;
+  --el-color-primary-light-8: #d9ecff;
+  --el-color-primary-light-9: #ecf5ff;
+  --el-color-primary-dark-2: #337ecc;
+  
+  /* 애플리케이션 커스텀 변수 */
+  --app-bg-color: #ffffff;
+  --app-surface-color: #f5f7fa;
+  --app-text-color: #303133;
+  --app-text-color-secondary: #606266;
+  --app-text-color-placeholder: #a8abb2;
+  --app-border-color: #dcdfe6;
+  --app-border-color-light: #e4e7ed;
+  --app-border-color-lighter: #ebeef5;
+  --app-border-color-extra-light: #f2f6fc;
+  
+  /* 상태 색상 */
+  --app-success-color: #67c23a;
+  --app-warning-color: #e6a23c;
+  --app-danger-color: #f56c6c;
+  --app-info-color: #909399;
+  
+  /* 그림자 */
+  --app-box-shadow-light: 0 2px 4px rgba(0, 0, 0, 0.12), 0 0 6px rgba(0, 0, 0, 0.04);
+  --app-box-shadow-base: 0 2px 4px rgba(0, 0, 0, 0.12), 0 0 6px rgba(0, 0, 0, 0.12);
+  --app-box-shadow-dark: 0 2px 8px rgba(0, 0, 0, 0.12), 0 0 6px rgba(0, 0, 0, 0.18);
+  
+  /* 레이아웃 크기 */
+  --app-header-height: 60px;
+  --app-footer-height: 80px;
+  --app-sidebar-width: 250px;
+  --app-sidebar-collapsed-width: 64px;
+  
+  /* 애니메이션 */
+  --app-transition-duration: 0.3s;
+  --app-transition-function: cubic-bezier(0.4, 0, 0.2, 1);
+  
+  /* Z-index 레이어 */
+  --app-z-header: 1000;
+  --app-z-sidebar: 999;
+  --app-z-modal: 2000;
+  --app-z-tooltip: 3000;
+}
+
+/* Light 모드 기본 스타일 */
+body.light-mode {
+  background-color: var(--app-bg-color);
+  color: var(--app-text-color);
+  transition: background-color var(--app-transition-duration) var(--app-transition-function),
+              color var(--app-transition-duration) var(--app-transition-function);
+}
+
+/* Dark 모드 기본 스타일 */
+body.dark-mode {
+  background-color: var(--app-bg-color);
+  color: var(--app-text-color);
+  transition: background-color var(--app-transition-duration) var(--app-transition-function),
+              color var(--app-transition-duration) var(--app-transition-function);
+  
+  /* Element Plus Dark 모드 변수 조정 */
+  --el-bg-color: var(--app-surface-color);
+  --el-bg-color-page: var(--app-bg-color);
+  --el-text-color-primary: var(--app-text-color);
+  --el-border-color: var(--app-border-color);
+  --el-border-color-light: var(--app-border-color-light);
+  --el-border-color-lighter: var(--app-border-color-lighter);
+  --el-border-color-extra-light: var(--app-border-color-extra-light);
+  
+  /* Dark 모드 그림자 조정 */
+  --app-box-shadow-light: 0 2px 4px rgba(0, 0, 0, 0.24), 0 0 6px rgba(0, 0, 0, 0.12);
+  --app-box-shadow-base: 0 2px 4px rgba(0, 0, 0, 0.24), 0 0 6px rgba(0, 0, 0, 0.24);
+  --app-box-shadow-dark: 0 2px 8px rgba(0, 0, 0, 0.24), 0 0 6px rgba(0, 0, 0, 0.36);
+}
+
+/* 공통 컴포넌트 스타일 */
+.app-card {
+  background-color: var(--app-surface-color);
+  border: 1px solid var(--app-border-color);
+  border-radius: 8px;
+  box-shadow: var(--app-box-shadow-light);
+  transition: all var(--app-transition-duration) var(--app-transition-function);
+}
+
+.app-card:hover {
+  box-shadow: var(--app-box-shadow-base);
+}
+
+/* 테마 전환 애니메이션 */
+* {
+  transition: background-color var(--app-transition-duration) var(--app-transition-function),
+              border-color var(--app-transition-duration) var(--app-transition-function),
+              color var(--app-transition-duration) var(--app-transition-function);
+}
+
+/* 스크롤바 스타일링 */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--app-surface-color);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--app-border-color);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--app-text-color-secondary);
+}
+
+/* 반응형 브레이크포인트 */
+@media (max-width: 768px) {
+  :root {
+    --app-header-height: 56px;
+    --app-sidebar-width: 280px;
+  }
+}
+
+/* 테마 미리보기 스타일 */
+.theme-preview {
+  --preview-primary: var(--el-color-primary);
+  --preview-accent: var(--el-color-primary-light-3);
+  --preview-bg: var(--app-bg-color);
+  --preview-surface: var(--app-surface-color);
+  --preview-text: var(--app-text-color);
+  --preview-border: var(--app-border-color);
+}
+
+.theme-preview-card {
+  width: 120px;
+  height: 80px;
+  border-radius: 8px;
+  border: 2px solid var(--preview-border);
+  background: var(--preview-bg);
+  position: relative;
+  cursor: pointer;
+  overflow: hidden;
+  transition: all 0.2s ease;
+}
+
+.theme-preview-card:hover {
+  transform: scale(1.05);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.theme-preview-card.active {
+  border-color: var(--preview-primary);
+  box-shadow: 0 0 0 2px var(--preview-primary);
+}
+
+.theme-preview-header {
+  height: 20px;
+  background: var(--preview-surface);
+  display: flex;
+  align-items: center;
+  padding: 0 8px;
+  gap: 4px;
+}
+
+.theme-preview-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--preview-primary);
+}
+
+.theme-preview-dot:nth-child(2) {
+  background: var(--preview-accent);
+}
+
+.theme-preview-dot:nth-child(3) {
+  background: var(--preview-border);
+}
+
+.theme-preview-body {
+  padding: 8px;
+  height: 60px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.theme-preview-line {
+  height: 4px;
+  background: var(--preview-text);
+  border-radius: 2px;
+  opacity: 0.7;
+}
+
+.theme-preview-line:first-child {
+  width: 70%;
+  background: var(--preview-primary);
+  opacity: 1;
+}
+
+.theme-preview-line:nth-child(2) {
+  width: 50%;
+}
+
+.theme-preview-line:nth-child(3) {
+  width: 80%;
+}
+
+/* 색상 선택기 스타일 */
+.color-picker-swatch {
+  width: 32px;
+  height: 32px;
+  border-radius: 6px;
+  border: 2px solid var(--app-border-color);
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.color-picker-swatch:hover {
+  transform: scale(1.1);
+  border-color: var(--app-text-color);
+}
+
+/* 라이트/다크 토글 버튼 */
+.theme-toggle-btn {
+  --toggle-bg: var(--app-surface-color);
+  --toggle-thumb: var(--app-text-color);
+  
+  position: relative;
+  width: 54px;
+  height: 28px;
+  background: var(--toggle-bg);
+  border: 1px solid var(--app-border-color);
+  border-radius: 14px;
+  cursor: pointer;
+  transition: all var(--app-transition-duration) var(--app-transition-function);
+}
+
+.theme-toggle-thumb {
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 22px;
+  height: 22px;
+  background: var(--toggle-thumb);
+  border-radius: 50%;
+  transition: transform var(--app-transition-duration) var(--app-transition-function);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+}
+
+.theme-toggle-btn.dark .theme-toggle-thumb {
+  transform: translateX(26px);
+}
+
+/* 애니메이션 키프레임 */
+@keyframes theme-fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.theme-customizer-panel {
+  animation: theme-fade-in 0.3s ease-out;
+}
+
+/* Element Plus 컴포넌트 테마 오버라이드 */
+.el-button--primary {
+  --el-button-bg-color: var(--el-color-primary);
+  --el-button-border-color: var(--el-color-primary);
+}
+
+.el-card {
+  --el-card-bg-color: var(--app-surface-color);
+  --el-card-border-color: var(--app-border-color);
+}
+
+/* 고대비 모드 지원 */
+@media (prefers-contrast: high) {
+  :root {
+    --app-box-shadow-light: 0 2px 4px rgba(0, 0, 0, 0.3);
+    --app-box-shadow-base: 0 2px 4px rgba(0, 0, 0, 0.4);
+    --app-box-shadow-dark: 0 2px 8px rgba(0, 0, 0, 0.5);
+  }
+  
+  .app-card {
+    border-width: 2px;
+  }
+}
+
+/* 모션 감소 선호 사용자 지원 */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
